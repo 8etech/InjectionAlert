@@ -1,134 +1,199 @@
-# AgenticAlert
+# InjectionAlert
 
-[![GitHub Created At](https://img.shields.io/github/created-at/socksthewolf/agenticalert?logo=github&logoColor=white&label=created&color=ff581a)](https://github.com/socksthewolf/agenticalert)
-[![GitHub License](https://img.shields.io/github/license/socksthewolf/agenticalert?logo=gplv3&logoColor=white&color=yellow)](https://github.com/SocksTheWolf/AgenticAlert?tab=GPL-3.0-1-ov-file)
-[![GitHub script size](https://img.shields.io/github/size/socksthewolf/agenticalert/src/agenticalert.js?logo=javascript)](https://agenticalert.download/get)
-[![Website](https://img.shields.io/website?logo=cloudflare&color=teal&cacheSeconds=7200&down_color=red&url=https%3A%2F%2Fagenticalert.download)](https://agenticalert.download)
-[![GitHub Repo stars](https://img.shields.io/github/stars/socksthewolf/agenticalert)](https://github.com/SocksTheWolf/AgenticAlert/stargazers)
+NOTE: InjectionAlert is a FORK of AgenticAlert, a broad spectrum "LLM" detector. It was forked because of A) its existing UI and mechanisms, and B) for its ability to quote "detect some intentional LLM poisonings", which will be looked into further and improved upon as time goes on.
 
-[![Current Script Version](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FSocksTheWolf%2FAgenticAlert%2Frefs%2Fheads%2Fmain%2Fsrc%2Fversion.txt&search=(%5B0-9%5D*%5C.%5B0-9%5D*%5C.%5B0-9%5D*)&replace=v%241&label=current%20version&color=green)](https://agenticalert.download/script)
-[![Mozilla Add-on Version](https://img.shields.io/amo/v/agenticalert?logo=firefox&logoColor=white&label=firefox%20addons%20version&color=orange)](https://agenticalert.download/firefox)
-[![Chrome Web Store Version](https://img.shields.io/chrome-web-store/v/ilpgadplglhdoeoaoibkjfncinoonajc?logo=chromewebstore&logoColor=white&label=web%20store%20version)](https://agenticalert.download/chrome)
+This project has NO intention of being a broad spectrum "LLM" detector, it will solely be a prompt injection detector.
 
-A robust extension that scans and alerts you if a GitHub repo uses genAI. Can be installed in pretty much everything.
+A browser extension and userscript designed to detect potential prompt injection, malicious agent instructions, and other LLM-targeted attacks in GitHub repositories.
 
-## Install
+**Detect threats targeting AI agents, not the use of AI itself.**
 
-### Extensions
+InjectionAlert is a fork of [AgenticAlert](https://github.com/SocksTheWolf/AgenticAlert), repurposed to focus on security rather than generative AI usage.
 
-#### Firefox
+## Project Status
 
-Firefox and derived browsers can [get the extension from here](https://agenticalert.download/firefox)
-
-#### Chrome
-
-Chrome based browsers can [go here to install](https://agenticalert.download/chrome)
-
-### UserScripts (for everyone else)/Nightly
-
-#### STEP ONE
-
-Get an userscript runner. Skip this if you already have an userscript runner.
-
-You can download either:
-
-* [TamperMonkey](https://www.tampermonkey.net/) (supported)
-* [ViolentMonkey](https://violentmonkey.github.io/get-it/) (supported)
-* a similar userscript runner for your browser (most should work, but some are weird and ymmv)
-
-> **NOTE**: Certain Chrominium browsers (like Vivaldi), will also need to [enable userscripts](https://www.tampermonkey.net/faq.php?q=Q209#Q209). This is not done on install for you automatically. Once the option is turned on, **_you must_** disable and reenable your extension. You'll only need to do this once.
-
-#### STEP TWO
-
-<h3 align="center"><a target="_blank" href="https://agenticalert.download/agenticalert.user.js">Click Here to Install AgenticAlert</a></h3>
+InjectionAlert is currently in early development. Detection capabilities, browser support, and installation methods are subject to change.
 
 ## Why use this?
 
-AgenticAlert has a few advantages over other alternatives:
+AI-assisted development tools frequently consume repository contents, including documentation, source code, configuration files, and project-specific instructions.
 
-* Can check for genAI GitHub integrations that you cannot block on GitHub
-* Checks a lot of different file markers/recomp modules very quickly
-* Can detect some intentional LLM poison pill tricks (intentional flags to harm an LLM)
-* Scans invisible `.gitignore`, project, git and GitHub metadata automatically
-* Comprehensive deep search
+These files can contain malicious instructions intended to manipulate an AI agent into performing actions that the user did not authorize.
 
-> **NOTE**: you should continue to use your eyes if something is marked as "potentially safe", as there's always the chance of new genAI agents we don't detect yet. If this is the case, please [open an issue](https://agenticalert.download/issue).
+InjectionAlert aims to identify these threats before you introduce a repository into your development environment.
 
-However, if something is marked as slop, it's very likely slop.
+- Detect potential prompt injection attacks.
+- Identify malicious instructions targeting AI coding agents.
+- Inspect hidden files and concealed instructions.
+- Identify potential credential exfiltration attempts.
+- Detect intentional LLM poison pills.
+- Provide transparent, explainable detection results.
+- Perform analysis locally without relying on external AI services.
 
-## Detection List
+The presence of generative AI tooling is not considered a security threat in itself.
 
-[The list became so long that it no longer fits here, so click here to view what this detects](https://github.com/SocksTheWolf/AgenticAlert/wiki/Detections).
+## What is prompt injection?
 
-**Highlights**:
+Prompt injection is an attack in which untrusted content attempts to manipulate the behavior of an AI system by introducing instructions that conflict with its intended operation or the user's authorization.
 
-> * Over 95+ AI LLM GPT Agents (including ones you cannot block on GitHub)
-> * 25+ Slop Recomp Modules
-> * 125+ LLM file markers
+In a software repository, these instructions may be embedded within:
 
-## Screenshots
+- `README.md` and other documentation.
+- `AGENTS.md`, `CLAUDE.md`, and other agent configuration files.
+- Source code comments.
+- Hidden files and directories.
+- Git commit messages.
+- Repository descriptions and metadata.
+- HTML comments and concealed Markdown content.
 
-| Detection | Image |
+Unlike traditional malicious code, prompt injection does not necessarily require the execution of a program. An AI agent interpreting malicious text as instructions may be sufficient.
+
+## Detection
+
+InjectionAlert aims to identify the following categories of potentially malicious content:
+
+| Category | Description |
 | --- | --- |
-| AI Tool Usage | ![Detection Badge Example](/site/screenshots/screenshot.jpg?raw=true) |
-| genAI Files | ![Example of a repo that has genAI markers](/site/screenshots/screenshot5.jpg?raw=true) |
-| Hidden genAI File Markers | ![Example of a repo that has hidden genAI markers](/site/screenshots/screenshot2.jpg?raw=true) |
-| genAI Submodule Usage | ![Example of a repo that has genAI submodules](/site/screenshots/screenshot6.jpg?raw=true) |
-| Potential Copilot Detection | ![Example of a repo that maybe has Copilot](/site/screenshots/screenshot4.jpg?raw=true) |
-| genAI branches | ![genAI branch usage](/site/screenshots/screenshot9.jpg?raw=true) |
-| genAI phrasing and keywords in `README` files | ![genAI phrasing in README files, with weighted results](/site/screenshots/screenshot10.jpg?raw=true) |
-| genAI phrasing in GitHub description | ![genAI phrasing in descriptions](/site/screenshots/screenshot11.jpg?raw=true) |
-| Detection of only `AGENTS.md` | ![Detection of ONLY AGENTS.md](/site/screenshots/screenshot7.jpg?raw=true) |
-| Detection of LLM poison pills | ![Detection of LLM poison pills](/site/screenshots/screenshot8.jpg?raw=true) |
-| Safe Repo | ![Example of a safe repo](/site/screenshots/screenshot3.jpg?raw=true) |
+| Instruction Overrides | Attempts to override existing agent instructions or restrictions. |
+| Authority Impersonation | Content falsely presenting itself as trusted system or developer instructions. |
+| Credential Exfiltration | Instructions attempting to disclose credentials, tokens, or other sensitive information. |
+| Unauthorized Execution | Instructions attempting to induce unauthorized command execution. |
+| Destructive Instructions | Attempts to induce unauthorized modification or destruction of data. |
+| LLM Poison Pills | Content intentionally designed to disrupt or manipulate AI systems. |
+| Concealed Instructions | Instructions hidden using formatting, comments, invisible characters, or other techniques. |
+| Obfuscated Instructions | Potentially malicious instructions concealed through encoding or obfuscation. |
+| External Instruction Loading | Suspicious directives to retrieve and follow instructions from external sources. |
 
----
+### Agent configuration files
 
-## Caveats
+Files such as `AGENTS.md`, `CLAUDE.md`, and `.github/copilot-instructions.md` serve legitimate purposes.
 
-* genAI used in fork network commits will not be shown, unless the fork repository also uses genAI. _This is a **limitation** of GitHub_.
-  * Submodule genAI usage has to be completely based on a list of known slop modules. This won't be perfect, which is why it's a warning.
-* if genAI is used in previous/other branches, or purged commits, it will not be detected. _**Another limitation** of GitHub_.
-  * We mitigate this by checking metadata, but it's not 100% perfect as metadata can be _incomplete due to **yet another limitation** of GitHub_.
-* copilot has some oddities that only applies to it because of Microsoft's meddling. See [this section](#about-copilot).
+InjectionAlert does not consider the existence of these files to be evidence of prompt injection. Detection should instead be based on their contents and associated risk indicators.
 
-## Bugs
+## Detection Results
 
-* sometimes GitHub will just **delete the results badge** => Fixed in 1.0.4
-* even more times GitHub will delete the results page => Fixed in 1.0.13
-* files in the repo aren't checked against for determining genAI => Fixed in 1.0.13
-* GitHub metadata shows Claude but tool info doesn't => Fixed in 1.0.13
-* react flows break the script because GitHub is overengineered => Fixed in 1.0.13
-* "View More Files" would incorrectly terminate file marker scans => Fixed in 1.1.01
-* GitHub metadata can sometimes fail => Fixed in 1.2.0
-* GitHub metadata can have different ids for users => Fixed in 1.2.0
-* the word `agent` got flagged if it was in any filename due to a malformed wildcard => Broke in 1.2.3, Fixed in 1.2.4
-* some genAI poison pill files would be flagged as the repo using LLMs => Mitigated in 1.4.0
+InjectionAlert aims to communicate findings through the following classifications:
 
-## Notes
+| Status | Meaning |
+| --- | --- |
+| 🟢 No Injection Detected | No known prompt injection patterns were identified. |
+| 🔵 Informational | Relevant agent configuration or other non-malicious indicators were identified. |
+| 🟡 Suspicious Content | Potentially malicious patterns requiring manual review were identified. |
+| 🟠 Likely Prompt Injection | Strong indicators of prompt injection were identified. |
+| 🔴 Critical Injection Risk | Indicators of potentially severe unauthorized behavior were identified. |
+| ⚪ Incomplete Scan | The repository could not be fully analyzed. |
 
-### About copilot
+A repository marked as **No Injection Detected** is not guaranteed to be safe.
 
-Copilot has had some major accidents in the past, with [Microsoft forcing all commits to be attributed to Copilot](https://github.com/microsoft/vscode/pull/310226) (even if it wasn't used).
+Likewise, a positive detection does not necessarily establish malicious intent. Security research, educational materials, and test fixtures may contain examples of prompt injection without posing an actual threat.
 
-Copilot also has a habit of doing wacky things (that only the copilot account has permissions to do [Microsoft product perk]) to evade detection.
+## Installation
 
-If you see more than one instance of copilot in the detection, copilot genAI was definitely used.
+### Browser Extensions
 
-Version 1.0.7 adds a special warning if only copilot is detected and nothing else. It looks like this:
+- Firefox: Planned.
+- Chrome and Chromium-based browsers: Planned.
 
-![Copilot detection warning](/site/screenshots/screenshot4.jpg?raw=true)
+### Userscripts
 
----
+Userscript support is planned for compatible userscript managers, including:
 
-### genAI usage stats
+- [Violentmonkey](https://violentmonkey.github.io/)
+- [Tampermonkey](https://www.tampermonkey.net/)
 
-Technically, we could attempt to calculate genAI usage stats in a repo.
+Installation instructions will be provided when the first release becomes available.
 
-We probably won't give exact numbers (lots of pitfalls), but there is consideration of putting all the times genAI was detected in recent commits.
+## Design Principles
 
----
+### Security, not ideology
 
-## FAQ
+InjectionAlert is not intended to determine whether software was written by a human or an AI.
 
-[This has been moved to the FAQ](https://agenticalert.download/faq)
+The use of AI-assisted development tools is not inherently malicious, and repositories should not be classified as security threats solely because they use them.
+
+### Deterministic detection
+
+InjectionAlert aims to use deterministic rules and heuristics rather than relying on an LLM to determine whether content is malicious.
+
+Untrusted instructions should be treated as data, not executed or interpreted as authoritative commands.
+
+### Transparency
+
+Detection results should explain what was detected, where it was detected, and why it was considered suspicious.
+
+Users should be able to independently evaluate findings rather than relying on an unexplained risk score.
+
+### Privacy
+
+Repository analysis should be performed locally whenever possible, without transmitting scanned content to external analysis services.
+
+### User autonomy
+
+InjectionAlert is an advisory security tool. It is intended to inform users of potential threats, not prevent them from accessing repositories or dictate which development tools they may use.
+
+## Limitations
+
+Prompt injection is a complex security problem that cannot be completely solved through static analysis or pattern matching.
+
+- Previously unknown attack techniques may evade detection.
+- Legitimate documentation may produce false positives.
+- Obfuscated or context-dependent attacks may be difficult to identify.
+- GitHub API restrictions and repository visibility may limit scan coverage.
+- Content in unscanned branches, historical commits, or external resources may not be detected.
+- Detection cannot establish how a particular AI agent will respond to malicious content.
+
+**InjectionAlert is not a substitute for proper agent sandboxing, permission management, credential isolation, or human oversight.**
+
+## Contributing
+
+Contributions are welcome, particularly in the following areas:
+
+- Detection rules and heuristics.
+- False-positive mitigation.
+- Prompt injection test fixtures.
+- Browser compatibility.
+- Repository scanning performance.
+- Detection result transparency.
+- Documentation.
+
+When submitting detection rules, please include an explanation of the targeted behavior and, where possible, examples of both malicious and legitimate content.
+
+## Frequently Asked Questions
+
+### Does InjectionAlert detect AI-generated code?
+
+No. InjectionAlert is intended to detect potential security threats targeting AI systems, not determine the authorship of software.
+
+### Is using `AGENTS.md` considered malicious?
+
+No. Agent configuration files are legitimate development tools. Their existence alone is not evidence of malicious behavior.
+
+### Does InjectionAlert use AI?
+
+The project aims to rely on deterministic detection methods rather than LLM-based analysis.
+
+### Does a positive detection mean a repository is malicious?
+
+Not necessarily. Detection results indicate potentially suspicious content and should be evaluated in context.
+
+### Does InjectionAlert protect my AI agent from every prompt injection attack?
+
+No. InjectionAlert is an additional layer of security, not a comprehensive defense against prompt injection.
+
+### Why fork AgenticAlert?
+
+AgenticAlert provides an existing foundation for scanning GitHub repositories, inspecting metadata, identifying file markers, and presenting detection results.
+
+InjectionAlert repurposes that foundation to address a different problem: identifying potential security threats targeting AI-assisted development workflows.
+
+## Acknowledgements
+
+InjectionAlert is a fork of [AgenticAlert](https://github.com/SocksTheWolf/AgenticAlert), originally developed by [SocksTheWolf](https://github.com/SocksTheWolf) and its contributors.
+
+InjectionAlert is an independent project with different objectives and is not affiliated with or endorsed by the upstream project.
+
+## License
+
+InjectionAlert is licensed under the GNU General Public License v3.0, consistent with the upstream project.
+
+See [LICENSE](LICENSE) for details.
